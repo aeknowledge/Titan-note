@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Titan Note</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header>
+            <h1>🚀 Titan Note</h1>
+            <p>Your ideas, saved in one place.</p>
+        </header>
+
+        <div class="toolbar">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search your notes..."
+            >
+
+            <button id="newNoteBtn">
+                + New Note
+            </button>
+        </div>
+
+        <div class="notes-container" id="notesContainer">
+        </div>
+
+        <div class="editor" id="editor">
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Note title..."
+            >
+
+            <textarea
+                id="noteContent"
+                placeholder="Write your thoughts here..."
+            ></textarea>
+
+            <div class="editor-buttons">
+                <button id="saveBtn">Save Note</button>
+                <button id="deleteBtn">Delete Note</button>
+                <button id="closeBtn">Close</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
