@@ -1,0 +1,134 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    padding: 20px;
+}
+
+.app {
+    max-width: 800px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+}
+
+header p {
+    color: #9ca3af;
+    margin-top: 10px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #1f2937;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 15px;
+}
+
+.note-card {
+    background: #1f2937;
+    padding: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 120px;
+}
+
+.note-card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.note-card p {
+    color: #d1d5db;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.editor {
+    display: none;
+    margin-top: 25px;
+    background: #1f2937;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.editor input {
+    margin-bottom: 15px;
+}
+
+.editor textarea {
+    height: 250px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+.editor-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#deleteBtn {
+    background: #dc2626;
+}
+
+#closeBtn {
+    background: #4b5563;
+}
+
+@media (max-width: 500px) {
+    .toolbar {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
