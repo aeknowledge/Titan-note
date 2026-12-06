@@ -1,17 +1,20 @@
 
 {
-  "name": "Titan Note",
-  "short_name": "Titan Note",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#101827",
-  "theme_color": "#101827",
-  "icons": [
-    {
-      "src": "titan-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+    "name": "Titan Note",
+    "short_name": "Titan Note",
+    "description": "Your personal space for ideas and notes.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0c1220",
+    "theme_color": "#0c1220",
+    "icons": [
+        {
+            "src": "./titan-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
 }
