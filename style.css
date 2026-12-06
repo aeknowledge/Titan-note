@@ -683,6 +683,17 @@ button {
     }
 }
 
+    .share-btn,
+    .save-btn {
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    .photo-toolbar button {
+        flex: 1;
+    }
+}
+
 /* EDITOR ACTIONS */
 
 .editor-actions {
