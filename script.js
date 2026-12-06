@@ -1,6 +1,8 @@
 
+"use strict";
+
 // ==========================================
-// TITAN NOTE V3 — MAIN APPLICATION
+// TITAN NOTE — COMPLETE APPLICATION
 // ==========================================
 
 // ELEMENTS
@@ -47,24 +49,34 @@ let notes = [];
 let currentNoteId = null;
 let currentPhotos = [];
 let originalDraft = "";
+let previousBodyOverflow = "";
+
+
+// ==========================================
+// LOAD SAVED NOTES
+// ==========================================
 
 try {
     const saved = JSON.parse(
         localStorage.getItem("titanNotes") || "[]"
     );
 
-    notes = Array.isArray(saved) ? saved : [];
+    notes = Array.isArray(saved)
+        ? saved.filter(note => note && typeof note === "object")
+        : [];
 
 } catch (error) {
+    console.error("Unable to load saved notes:", error);
     notes = [];
 }
 
 
 // ==========================================
-// SAVE TO STORAGE
+// SAVE NOTES
 // ==========================================
 
 function saveToStorage() {
+
     try {
         localStorage.setItem(
             "titanNotes",
@@ -74,7 +86,11 @@ function saveToStorage() {
         return true;
 
     } catch (error) {
-        alert("Unable to save. Your browser storage may be full.");
+        alert(
+            "Unable to save your note. Your browser storage may be full."
+        );
+
+        console.error("Storage error:", error);
         return false;
     }
 }
@@ -97,26 +113,35 @@ function displayNotes(searchText = "") {
         const title = (note.title || "").toLowerCase();
         const content = (note.content || "").toLowerCase();
 
-        return title.includes(query) || content.includes(query);
+        return title.includes(query) ||
+               content.includes(query);
     });
 
-    const sort = sortNotes ? sortNotes.value : "newest";
+    const sort = sortNotes.value;
 
     if (sort === "newest") {
-        filtered.sort((a, b) => Number(b.id) - Number(a.id));
+
+        filtered.sort((a, b) =>
+            Number(b.id) - Number(a.id)
+        );
 
     } else if (sort === "oldest") {
-        filtered.sort((a, b) => Number(a.id) - Number(b.id));
+
+        filtered.sort((a, b) =>
+            Number(a.id) - Number(b.id)
+        );
 
     } else if (sort === "az") {
+
         filtered.sort((a, b) =>
             (a.title || "").localeCompare(b.title || "")
         );
     }
 
-    if (noteCount) {
-        noteCount.textContent = notes.length;
-    }
+    noteCount.textContent = notes.length;
+
+
+    // EMPTY COLLECTION
 
     if (filtered.length === 0) {
 
@@ -128,32 +153,42 @@ function displayNotes(searchText = "") {
         star.textContent = "✦";
 
         const heading = document.createElement("h3");
+
         heading.textContent = query
             ? "No matching notes"
             : "Your space is waiting.";
 
         const paragraph = document.createElement("p");
+
         paragraph.textContent = query
             ? "Try another search."
             : "Create your first note and let your ideas take shape.";
 
         empty.append(star, heading, paragraph);
+
         notesContainer.appendChild(empty);
 
         return;
     }
 
+
+    // NOTE CARDS
+
     filtered.forEach(note => {
 
         const card = document.createElement("div");
+
         card.className = "note-card";
         card.setAttribute("role", "button");
         card.setAttribute("tabindex", "0");
 
         const heading = document.createElement("h3");
-        heading.textContent = note.title || "Untitled note";
+
+        heading.textContent =
+            note.title || "Untitled note";
 
         const arrow = document.createElement("span");
+
         arrow.className = "note-arrow";
         arrow.textContent = "›";
 
@@ -164,7 +199,11 @@ function displayNotes(searchText = "") {
         });
 
         card.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
                 event.preventDefault();
                 openNote(note.id);
             }
@@ -180,8 +219,6 @@ function displayNotes(searchText = "") {
 // ==========================================
 
 function updateWordCount() {
-
-    if (!contentInput || !wordCount) return;
 
     const text = contentInput.value.trim();
 
@@ -199,6 +236,7 @@ function updateWordCount() {
 // ==========================================
 
 function getDraft() {
+
     return JSON.stringify({
         title: titleInput.value,
         content: contentInput.value,
@@ -210,22 +248,18 @@ function markDraftChanged() {
 
     updateWordCount();
 
-    if (saveStatus) {
-        saveStatus.textContent =
-            getDraft() === originalDraft
-                ? "All changes saved"
-                : "Unsaved changes";
-    }
+    saveStatus.textContent =
+        getDraft() === originalDraft
+            ? "All changes saved"
+            : "Unsaved changes";
 }
 
 
 // ==========================================
-// PHOTO ATTACHMENTS
+// PHOTO PREVIEW
 // ==========================================
 
 function renderPhotos() {
-
-    if (!photoPreview) return;
 
     photoPreview.innerHTML = "";
 
@@ -235,12 +269,14 @@ function renderPhotos() {
         item.className = "photo-item";
 
         const img = document.createElement("img");
+
         img.src = photo;
         img.alt = "Attached note photo";
 
         const removeBtn = document.createElement("button");
-        removeBtn.className = "remove-photo";
+
         removeBtn.type = "button";
+        removeBtn.className = "remove-photo";
         removeBtn.textContent = "×";
 
         removeBtn.setAttribute(
@@ -257,6 +293,7 @@ function renderPhotos() {
         });
 
         item.append(img, removeBtn);
+
         photoPreview.appendChild(item);
     });
 }
@@ -355,100 +392,98 @@ async function addPhotos(files) {
 
         } catch (error) {
 
-            alert("This photo could not be opened. Try a JPEG or PNG image.");
+            alert(
+                "This photo could not be opened. Try a JPEG or PNG image."
+            );
+
+            console.error(error);
         }
     }
 }
 
 
 // ==========================================
-// UPLOAD PHOTOS BUTTON
+// UPLOAD PHOTOS
 // ==========================================
 
-if (uploadPhotoBtn && uploadPhotoInput) {
+uploadPhotoBtn.addEventListener("click", () => {
+    uploadPhotoInput.click();
+});
 
-    uploadPhotoBtn.addEventListener("click", () => {
-        uploadPhotoInput.click();
-    });
+uploadPhotoInput.addEventListener("change", async () => {
 
-    uploadPhotoInput.addEventListener("change", async () => {
+    await addPhotos(uploadPhotoInput.files);
 
-        await addPhotos(uploadPhotoInput.files);
-
-        uploadPhotoInput.value = "";
-    });
-}
+    uploadPhotoInput.value = "";
+});
 
 
 // ==========================================
-// TAKE PHOTO BUTTON
+// TAKE PHOTO
 // ==========================================
 
-if (takePhotoBtn && takePhotoInput) {
+takePhotoBtn.addEventListener("click", () => {
+    takePhotoInput.click();
+});
 
-    takePhotoBtn.addEventListener("click", () => {
-        takePhotoInput.click();
-    });
+takePhotoInput.addEventListener("change", async () => {
 
-    takePhotoInput.addEventListener("change", async () => {
+    await addPhotos(takePhotoInput.files);
 
-        await addPhotos(takePhotoInput.files);
-
-        takePhotoInput.value = "";
-    });
-}
+    takePhotoInput.value = "";
+});
 
 
 // ==========================================
 // SHARE NOTE
 // ==========================================
 
-if (shareBtn) {
+shareBtn.addEventListener("click", async () => {
 
-    shareBtn.addEventListener("click", async () => {
+    const title =
+        titleInput.value.trim() || "Untitled note";
 
-        const title =
-            titleInput.value.trim() || "Untitled note";
+    const content = contentInput.value.trim();
 
-        const content = contentInput.value.trim();
+    if (!titleInput.value.trim() && !content) {
 
-        if (!content && !titleInput.value.trim()) {
+        alert("Write something before sharing.");
 
-            alert("Write something before sharing.");
+        return;
+    }
 
-            return;
+    const text = title + "\n\n" + content;
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: title,
+                text: text
+            });
+
+        } else if (navigator.clipboard) {
+
+            await navigator.clipboard.writeText(text);
+
+            alert("Your note has been copied. You can now share it.");
+
+        } else {
+
+            alert("Sharing is not supported in this browser.");
         }
 
-        const text = title + "\n\n" + content;
+    } catch (error) {
 
-        try {
+        if (error.name !== "AbortError") {
 
-            if (navigator.share) {
+            alert("Unable to share this note right now.");
 
-                await navigator.share({
-                    title: title,
-                    text: text
-                });
-
-            } else if (navigator.clipboard) {
-
-                await navigator.clipboard.writeText(text);
-
-                alert("Your note has been copied. You can now share it.");
-
-            } else {
-
-                alert("Sharing is not supported in this browser.");
-            }
-
-        } catch (error) {
-
-            if (error.name !== "AbortError") {
-                alert("Unable to share this note right now.");
-            }
+            console.error(error);
         }
-    });
-}
+    }
+});
 
 
 // ==========================================
@@ -457,8 +492,6 @@ if (shareBtn) {
 
 function showEditor() {
 
-    if (!editorScreen) return;
-
     editorScreen.classList.add("active");
 
     editorScreen.setAttribute(
@@ -466,7 +499,11 @@ function showEditor() {
         "false"
     );
 
+    previousBodyOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
+
+    window.scrollTo(0, 0);
 }
 
 
@@ -476,8 +513,6 @@ function showEditor() {
 
 function hideEditor() {
 
-    if (!editorScreen) return;
-
     editorScreen.classList.remove("active");
 
     editorScreen.setAttribute(
@@ -485,11 +520,11 @@ function hideEditor() {
         "true"
     );
 
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousBodyOverflow;
 
     currentNoteId = null;
 
-    displayNotes(searchInput ? searchInput.value : "");
+    displayNotes(searchInput.value);
 }
 
 
@@ -497,32 +532,29 @@ function hideEditor() {
 // CREATE NEW NOTE
 // ==========================================
 
-if (newNoteBtn) {
+newNoteBtn.addEventListener("click", () => {
 
-    newNoteBtn.addEventListener("click", () => {
+    currentNoteId = null;
 
-        currentNoteId = null;
+    titleInput.value = "";
+    contentInput.value = "";
 
-        titleInput.value = "";
-        contentInput.value = "";
+    currentPhotos = [];
 
-        currentPhotos = [];
+    renderPhotos();
 
-        renderPhotos();
+    originalDraft = getDraft();
 
-        originalDraft = getDraft();
+    saveStatus.textContent = "New note";
 
-        if (saveStatus) {
-            saveStatus.textContent = "New note";
-        }
+    updateWordCount();
 
-        updateWordCount();
+    showEditor();
 
-        showEditor();
-
-        setTimeout(() => titleInput.focus(), 150);
-    });
-}
+    setTimeout(() => {
+        titleInput.focus();
+    }, 150);
+});
 
 
 // ==========================================
@@ -542,15 +574,15 @@ function openNote(id) {
     titleInput.value = note.title || "";
     contentInput.value = note.content || "";
 
-    currentPhotos = [...(note.photos || [])];
+    currentPhotos = Array.isArray(note.photos)
+        ? [...note.photos]
+        : [];
 
     renderPhotos();
 
     originalDraft = getDraft();
 
-    if (saveStatus) {
-        saveStatus.textContent = "Your saved note";
-    }
+    saveStatus.textContent = "Your saved note";
 
     updateWordCount();
 
@@ -562,122 +594,135 @@ function openNote(id) {
 // SAVE NOTE
 // ==========================================
 
-if (saveBtn) {
+saveBtn.addEventListener("click", () => {
 
-    saveBtn.addEventListener("click", () => {
+    const title = titleInput.value.trim();
+    const content = contentInput.value;
 
-        const title = titleInput.value.trim();
-        const content = contentInput.value;
+    if (
+        !title &&
+        !content.trim() &&
+        currentPhotos.length === 0
+    ) {
 
-        if (!title && !content.trim() && currentPhotos.length === 0) {
+        alert(
+            "Please write something or attach a photo before saving."
+        );
 
-            alert("Please write something or attach a photo before saving.");
+        titleInput.focus();
 
-            titleInput.focus();
+        return;
+    }
 
-            return;
+    const finalTitle = title || "Untitled note";
+
+    const previousNotes = JSON.stringify(notes);
+
+    if (currentNoteId !== null) {
+
+        const note = notes.find(
+            note => String(note.id) === String(currentNoteId)
+        );
+
+        if (note) {
+
+            note.title = finalTitle;
+            note.content = content;
+            note.photos = [...currentPhotos];
         }
 
-        const finalTitle = title || "Untitled note";
+    } else {
 
-        if (currentNoteId !== null) {
+        const newNote = {
 
-            const note = notes.find(
-                note => String(note.id) === String(currentNoteId)
-            );
+            id: Date.now(),
 
-            if (note) {
+            title: finalTitle,
 
-                note.title = finalTitle;
-                note.content = content;
-                note.photos = [...currentPhotos];
-            }
+            content: content,
 
-        } else {
+            photos: [...currentPhotos]
+        };
 
-            const newNote = {
-                id: Date.now(),
-                title: finalTitle,
-                content: content,
-                photos: [...currentPhotos]
-            };
+        notes.unshift(newNote);
 
-            notes.unshift(newNote);
-        }
+        currentNoteId = newNote.id;
+    }
 
-        if (saveToStorage()) {
+    if (saveToStorage()) {
 
-            originalDraft = getDraft();
+        originalDraft = getDraft();
 
-            hideEditor();
-        }
-    });
-}
+        saveStatus.textContent = "All changes saved";
+
+        hideEditor();
+
+    } else {
+
+        notes = JSON.parse(previousNotes);
+
+        displayNotes(searchInput.value);
+    }
+});
 
 
 // ==========================================
 // DELETE NOTE
 // ==========================================
 
-if (deleteBtn) {
+deleteBtn.addEventListener("click", () => {
 
-    deleteBtn.addEventListener("click", () => {
+    if (currentNoteId === null) {
 
-        if (currentNoteId === null) {
+        hideEditor();
 
-            hideEditor();
+        return;
+    }
 
-            return;
-        }
+    const confirmed = confirm(
+        "Are you sure you want to delete this note?"
+    );
 
-        const confirmed = confirm(
-            "Are you sure you want to delete this note?"
-        );
+    if (!confirmed) return;
 
-        if (!confirmed) return;
+    const previousNotes = [...notes];
 
-        const previousNotes = [...notes];
+    notes = notes.filter(
+        note => String(note.id) !== String(currentNoteId)
+    );
 
-        notes = notes.filter(
-            note => String(note.id) !== String(currentNoteId)
-        );
+    if (saveToStorage()) {
 
-        if (saveToStorage()) {
+        hideEditor();
 
-            hideEditor();
+    } else {
 
-        } else {
-
-            notes = previousNotes;
-        }
-    });
-}
+        notes = previousNotes;
+    }
+});
 
 
 // ==========================================
 // BACK BUTTON
 // ==========================================
 
-if (backBtn) {
+backBtn.addEventListener("click", () => {
 
-    backBtn.addEventListener("click", () => {
+    if (getDraft() !== originalDraft) {
 
-        if (getDraft() !== originalDraft) {
+        const leave = confirm(
+            "You have unsaved changes. Leave without saving?"
+        );
 
-            const leave = confirm(
-                "You have unsaved changes. Leave without saving?"
-            );
+        if (!leave) return;
+    }
 
-            if (!leave) return;
-        }
-
-        hideEditor();
-    });
-}
+    hideEditor();
+});
 
 
 // ==========================================
-// TRACK CHANGES
+// TRACK WRITING CHANGES
 // ==========================================
 
 titleInput.addEventListener("input", markDraftChanged);
@@ -686,33 +731,27 @@ contentInput.addEventListener("input", markDraftChanged);
 
 
 // ==========================================
-// SEARCH NOTES
+// SEARCH
 // ==========================================
 
-if (searchInput) {
+searchInput.addEventListener("input", () => {
 
-    searchInput.addEventListener("input", () => {
-
-        displayNotes(searchInput.value);
-    });
-}
+    displayNotes(searchInput.value);
+});
 
 
 // ==========================================
-// SORT NOTES
+// SORT
 // ==========================================
 
-if (sortNotes) {
+sortNotes.addEventListener("change", () => {
 
-    sortNotes.addEventListener("change", () => {
-
-        displayNotes(searchInput ? searchInput.value : "");
-    });
-}
+    displayNotes(searchInput.value);
+});
 
 
 // ==========================================
-// LIGHT AND DARK MODE
+// APPLY THEME
 // ==========================================
 
 function applyTheme(theme) {
@@ -721,15 +760,12 @@ function applyTheme(theme) {
 
     document.body.classList.toggle("dark", isDark);
 
-    if (themeBtn) {
+    themeBtn.textContent = isDark ? "🌙" : "✨";
 
-        themeBtn.textContent = isDark ? "🌙" : "✨";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            isDark ? "Switch to light mode" : "Switch to dark mode"
-        );
-    }
+    themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
 
     if (themeMeta) {
 
@@ -750,35 +786,39 @@ function applyTheme(theme) {
 }
 
 
+// ==========================================
 // RESTORE THEME
+// ==========================================
 
-let savedTheme = "light";
+// Dark mode is the original appearance.
+// A previously saved preference takes priority.
+
+let savedTheme = "dark";
 
 try {
 
-    savedTheme = localStorage.getItem("titanTheme") || "light";
+    savedTheme = localStorage.getItem("titanTheme") || "dark";
 
 } catch (error) {
 
-    savedTheme = "light";
+    savedTheme = "dark";
 }
 
-applyTheme(savedTheme === "dark" ? "dark" : "light");
+applyTheme(savedTheme === "light" ? "light" : "dark");
 
 
+// ==========================================
 // SWITCH THEME
+// ==========================================
 
-if (themeBtn) {
+themeBtn.addEventListener("click", () => {
 
-    themeBtn.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
 
-        const newTheme = document.body.classList.contains("dark")
-            ? "light"
-            : "dark";
-
-        applyTheme(newTheme);
-    });
-}
+    applyTheme(newTheme);
+});
 
 
 // ==========================================
@@ -789,23 +829,19 @@ document.addEventListener("keydown", event => {
 
     if (
         event.key === "Escape" &&
-        editorScreen &&
         editorScreen.classList.contains("active")
     ) {
-
-        if (backBtn) {
-            backBtn.click();
-        }
+        backBtn.click();
     }
 });
 
 
 // ==========================================
-// START TITAN NOTE V3
+// START TITAN NOTE
 // ==========================================
 
 displayNotes();
 
 updateWordCount();
 
-console.log("Titan Note V3 is ready.");
+console.log("Titan Note is ready.");
