@@ -1,112 +1,11 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-
-    <title>Titan Note</title>
-
-    <meta name="theme-color" content="#f4f6fb">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Titan Note">
-
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<div class="app">
-
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-icon">✦</div>
-            <div class="brand-name">TITAN <span>NOTE</span></div>
-        </div>
-
-        <button id="themeBtn" class="theme-btn"
-                aria-label="Change appearance">✨</button>
-    </header>
-
-    <!-- CREATE BUTTON MOVED TO THE TOP -->
-    <div class="top-create-wrap">
-        <button id="newNoteBtn" class="create-btn">
-            <span>＋</span> Create note
-        </button>
-    </div>
-
-    <main id="homeScreen">
-
-        <section class="hero">
-            <div class="eyebrow">YOUR PERSONAL SPACE</div>
-
-            <h1>
-                Your thoughts.<br>
-                <span>Your universe.</span>
-            </h1>
-
-            <p>Every great idea deserves a place.</p>
-        </section>
-
-        <section class="toolbar">
-            <div class="search-box">
-                <span>⌕</span>
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="Search your notes..."
-                    autocomplete="off">
-            </div>
-        </section>
-
-        <section class="collection">
-
-            <div class="section-label">YOUR COLLECTION</div>
-
-            <div class="collection-heading">
-                <div class="count-area">
-                    <h2>My Notes</h2>
-                    <span id="noteCount" class="note-count">0</span>
-                </div>
-
-                <select id="sortNotes" class="sort-select"
-                        aria-label="Sort notes">
-                    <option value="newest">Newest first</option>
-                    <option value="oldest">Oldest first</option>
-                    <option value="az">A – Z</option>
-                </select>
-            </div>
-
-            <div id="notesContainer" class="notes-container"></div>
-
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <span>✦</span>
-        <strong>TITAN NOTE</strong>
-        <span>Made for your ideas.</span>
-    </footer>
-
-</div>
-
 <!-- FULL SCREEN NOTE EDITOR -->
 
 <section id="editorScreen" class="editor-screen"
          aria-hidden="true">
 
-    <div class="editor-actions">
-    <button id="shareBtn" class="share-btn">
-        ↗ Share
-    </button>
-
-    <button id="saveBtn" class="save-btn">
-        Save
-    </button>
-</div>
+    <!-- TOP TOOLBAR -->
+    <div class="editor-topbar">
 
         <button id="backBtn" class="back-btn">
             ← <span>Back</span>
@@ -114,15 +13,26 @@
 
         <div class="editor-brand">TITAN NOTE</div>
 
-        <button id="saveBtn" class="save-btn">
-            Save
-        </button>
+        <div class="editor-actions">
+
+            <button id="shareBtn" class="share-btn">
+                ↗ Share
+            </button>
+
+            <button id="saveBtn" class="save-btn">
+                Save
+            </button>
+
+        </div>
 
     </div>
 
+    <!-- EDITOR CONTENT -->
     <div class="editor-content">
 
-        <div class="editor-label">YOUR PERSONAL SPACE</div>
+        <div class="editor-label">
+            YOUR PERSONAL SPACE
+        </div>
 
         <input
             id="noteTitle"
@@ -131,39 +41,46 @@
             placeholder="Untitled note..."
             maxlength="120">
 
-        
-<div class="photo-toolbar">
+        <!-- PHOTO BUTTONS -->
+        <div class="photo-toolbar">
 
-    <button type="button" id="uploadPhotoBtn">
-        ＋ Upload photos
-    </button>
+            <button type="button" id="uploadPhotoBtn">
+                ＋ Upload photos
+            </button>
 
-    <button type="button" id="takePhotoBtn">
-        📷 Take photo
-    </button>
+            <button type="button" id="takePhotoBtn">
+                📷 Take photo
+            </button>
 
-    <input
-        type="file"
-        id="uploadPhotoInput"
-        accept="image/*"
-        multiple
-        hidden>
+            <input
+                type="file"
+                id="uploadPhotoInput"
+                accept="image/*"
+                multiple
+                hidden>
 
-    <input
-        type="file"
-        id="takePhotoInput"
-        accept="image/*"
-        capture="environment"
-        hidden>
+            <input
+                type="file"
+                id="takePhotoInput"
+                accept="image/*"
+                capture="environment"
+                hidden>
 
-</div>
-
-<div id="photoPreview" class="photo-preview"></div>
-
-            <span id="saveStatus">Ready to write</span>
-            <span id="wordCount">0 words</span>
         </div>
 
+        <!-- PHOTO PREVIEW -->
+        <div id="photoPreview" class="photo-preview"></div>
+
+        <!-- WRITING INFORMATION -->
+        <div class="writing-meta">
+
+            <span id="saveStatus">Ready to write</span>
+
+            <span id="wordCount">0 words</span>
+
+        </div>
+
+        <!-- NOTE BODY -->
         <textarea
             id="noteContent"
             class="content-input"
@@ -172,6 +89,7 @@
 
     </div>
 
+    <!-- BOTTOM TOOLBAR -->
     <div class="editor-bottom">
 
         <button id="deleteBtn" class="delete-btn">
