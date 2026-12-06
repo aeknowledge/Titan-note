@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "titan-note-v5";
+const CACHE_NAME = "titan-note-v4";
 
 const APP_FILES = [
     "./",
