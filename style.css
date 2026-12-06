@@ -190,41 +190,19 @@ select:focus-visible {
 
 /* SEARCH */
 
+
 .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     margin-bottom: 65px;
 }
 
-.search-box {
-    min-height: 57px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 17px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 17px;
+.toolbar .create-btn {
+    order: -1;
+    margin-bottom: 18px;
 }
 
-.search-box span {
-    font-size: 25px;
-    color: var(--muted);
-}
-
-.search-box input {
-    width: 100%;
-    min-width: 0;
-    min-height: 52px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 16px;
-    appearance: none;
-}
-
-.search-box input::placeholder {
-    color: var(--muted);
-}
 
 /* COLLECTION */
 
