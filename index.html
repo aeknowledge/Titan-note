@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101827">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Titan Note">
 
     <title>Titan Note</title>
+
+    <meta name="theme-color" content="#f4f6fb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Titan Note">
 
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
@@ -16,22 +17,28 @@
 
 <body>
 
-    <main class="app">
+<div class="app">
 
-        <header class="topbar">
-            <a href="#" class="brand">
-                <span class="brand-icon">✦</span>
-                <span>TITAN <strong>NOTE</strong></span>
-            </a>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div class="brand-name">TITAN <span>NOTE</span></div>
+        </div>
 
-            <button id="themeBtn" class="theme-toggle"
-                    aria-label="Switch color theme"
-                    title="Switch theme">✨</button>
-        </header>
+        <button id="themeBtn" class="theme-btn"
+                aria-label="Change appearance">✨</button>
+    </header>
 
-        <section class="welcome">
-            <span class="eyebrow">YOUR PERSONAL SPACE</span>
-            <h1>Your thoughts.<br><span>Your universe.</span></h1>
+    <main id="homeScreen">
+
+        <section class="hero">
+            <div class="eyebrow">YOUR PERSONAL SPACE</div>
+
+            <h1>
+                Your thoughts.<br>
+                <span>Your universe.</span>
+            </h1>
+
             <p>Every great idea deserves a place.</p>
         </section>
 
@@ -39,114 +46,105 @@
             <div class="search-box">
                 <span>⌕</span>
                 <input
-                    type="search"
                     id="search"
+                    type="search"
                     placeholder="Search your notes..."
-                    aria-label="Search notes"
-                >
+                    autocomplete="off">
             </div>
 
-            <button id="newNoteBtn" class="new-note-btn">
+            <button id="newNoteBtn" class="create-btn">
                 <span>＋</span> Create note
             </button>
         </section>
 
-        <section class="section-heading">
-            <div>
-                <span class="eyebrow">YOUR COLLECTION</span>
-                <h2>My Notes <span id="noteCount">0</span></h2>
+        <section class="collection">
+
+            <div class="section-label">YOUR COLLECTION</div>
+
+            <div class="collection-heading">
+                <div class="count-area">
+                    <h2>My Notes</h2>
+                    <span id="noteCount" class="note-count">0</span>
+                </div>
+
+                <select id="sortNotes" class="sort-select"
+                        aria-label="Sort notes">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="az">A – Z</option>
+                </select>
             </div>
 
-            <select id="categoryFilter" aria-label="Filter notes">
-                <option value="All">All notes</option>
-                <option value="Personal">Personal</option>
-                <option value="Work">Work</option>
-                <option value="Ideas">Ideas</option>
-                <option value="Projects">Projects</option>
-                <option value="Other">Other</option>
-            </select>
+            <div id="notesContainer" class="notes-container"></div>
+
         </section>
-
-        <div id="notesContainer" class="notes-container"></div>
-
-        <section id="emptyState" class="empty-state">
-            <div class="empty-icon">✧</div>
-            <h3>Your space is waiting.</h3>
-            <p>Create your first note and let your ideas take shape.</p>
-            <button id="emptyCreateBtn">Create your first note</button>
-        </section>
-
-        <footer>
-            <span class="footer-star">✦</span>
-            TITAN NOTE
-            <span>Made for your ideas.</span>
-        </footer>
 
     </main>
 
-    <!-- Note editor -->
-    <div id="editor" class="editor-overlay" aria-hidden="true">
+    <footer class="footer">
+        <span>✦</span>
+        <strong>TITAN NOTE</strong>
+        <span>Made for your ideas.</span>
+    </footer>
 
-        <section class="editor-panel">
+</div>
 
-            <div class="editor-top">
-                <div>
-                    <span class="eyebrow">YOUR WORKSPACE</span>
-                    <h2>Write something.</h2>
-                </div>
+<!-- FULL SCREEN NOTE EDITOR -->
 
-                <button id="closeBtn" class="icon-button"
-                        aria-label="Close editor">✕</button>
-            </div>
+<section id="editorScreen" class="editor-screen"
+         aria-hidden="true">
 
-            <label for="noteTitle">TITLE</label>
-            <input
-                type="text"
-                id="noteTitle"
-                placeholder="Give your note a title..."
-                maxlength="120"
-            >
+    <div class="editor-topbar">
 
-            <label for="noteCategory">CATEGORY</label>
-            <select id="noteCategory">
-                <option value="Personal">Personal</option>
-                <option value="Work">Work</option>
-                <option value="Ideas">Ideas</option>
-                <option value="Projects">Projects</option>
-                <option value="Other">Other</option>
-            </select>
+        <button id="backBtn" class="back-btn">
+            ← <span>Back</span>
+        </button>
 
-            <label for="noteContent">YOUR THOUGHTS</label>
-            <textarea
-                id="noteContent"
-                placeholder="Start writing your ideas here..."
-            ></textarea>
+        <div class="editor-brand">TITAN NOTE</div>
 
-            <button id="pinBtn" class="pin-button">
-                ☆ Pin this note
-            </button>
-
-            <div class="editor-buttons">
-                <button id="saveBtn" class="save-button">Save note</button>
-                <button id="deleteBtn" class="delete-button">Delete</button>
-            </div>
-
-            <p class="editor-hint">Your notes are saved on this device.</p>
-
-        </section>
+        <button id="saveBtn" class="save-btn">
+            Save
+        </button>
 
     </div>
 
-    <script src="script.js"></script>
+    <div class="editor-content">
 
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./service-worker.js")
-                    .catch(error => console.error("Offline setup:", error));
-            });
-        }
-    </script>
+        <div class="editor-label">YOUR PERSONAL SPACE</div>
+
+        <input
+            id="noteTitle"
+            class="title-input"
+            type="text"
+            placeholder="Untitled note..."
+            maxlength="120">
+
+        <div class="writing-meta">
+            <span id="saveStatus">Ready to write</span>
+            <span id="wordCount">0 words</span>
+        </div>
+
+        <textarea
+            id="noteContent"
+            class="content-input"
+            placeholder="Start writing your thoughts..."
+            spellcheck="true"></textarea>
+
+    </div>
+
+    <div class="editor-bottom">
+
+        <button id="deleteBtn" class="delete-btn">
+            Delete note
+        </button>
+
+        <span>Every idea matters. ✦</span>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
 
 </body>
 </html>
