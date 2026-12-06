@@ -1,4 +1,6 @@
 
+// TITAN NOTE — MAIN APPLICATION
+
 const notesContainer = document.getElementById("notesContainer");
 const editorScreen = document.getElementById("editorScreen");
 
@@ -15,33 +17,43 @@ const noteCount = document.getElementById("noteCount");
 const themeBtn = document.getElementById("themeBtn");
 const sortNotes = document.getElementById("sortNotes");
 
+const saveStatus = document.getElementById("saveStatus");
+const wordCount = document.getElementById("wordCount");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
 let notes = [];
 
 try {
-    const savedNotes = JSON.parse(
+    const saved = JSON.parse(
         localStorage.getItem("titanNotes") || "[]"
     );
 
-    notes = Array.isArray(savedNotes) ? savedNotes : [];
-} catch (error) {
+    notes = Array.isArray(saved) ? saved : [];
+} catch {
     notes = [];
 }
 
 let currentNoteId = null;
-let isNewNote = false;
+let originalDraft = "";
 
 
-// SAVE NOTES TO LOCAL STORAGE
+// SAVE NOTES
 
 function saveToStorage() {
-    localStorage.setItem(
-        "titanNotes",
-        JSON.stringify(notes)
-    );
+    try {
+        localStorage.setItem(
+            "titanNotes",
+            JSON.stringify(notes)
+        );
+        return true;
+    } catch (error) {
+        alert("Unable to save. Your browser storage may be full.");
+        return false;
+    }
 }
 
 
-// DISPLAY NOTE TITLES ONLY
+// DISPLAY NOTES — TITLES ONLY
 
 function displayNotes(searchText = "") {
 
@@ -49,7 +61,7 @@ function displayNotes(searchText = "") {
 
     const query = searchText.toLowerCase().trim();
 
-    let filteredNotes = notes.filter(note => {
+    let filtered = notes.filter(note => {
         const title = (note.title || "").toLowerCase();
         const content = (note.content || "").toLowerCase();
 
@@ -59,22 +71,18 @@ function displayNotes(searchText = "") {
     const sort = sortNotes.value;
 
     if (sort === "newest") {
-        filteredNotes.sort((a, b) => b.id - a.id);
-    }
-
-    if (sort === "oldest") {
-        filteredNotes.sort((a, b) => a.id - b.id);
-    }
-
-    if (sort === "az") {
-        filteredNotes.sort((a, b) =>
+        filtered.sort((a, b) => Number(b.id) - Number(a.id));
+    } else if (sort === "oldest") {
+        filtered.sort((a, b) => Number(a.id) - Number(b.id));
+    } else if (sort === "az") {
+        filtered.sort((a, b) =>
             (a.title || "").localeCompare(b.title || "")
         );
     }
 
     noteCount.textContent = notes.length;
 
-    if (filteredNotes.length === 0) {
+    if (filtered.length === 0) {
 
         const empty = document.createElement("div");
         empty.className = "empty-state";
@@ -99,7 +107,7 @@ function displayNotes(searchText = "") {
         return;
     }
 
-    filteredNotes.forEach(note => {
+    filtered.forEach(note => {
 
         const card = document.createElement("div");
         card.className = "note-card";
@@ -115,9 +123,7 @@ function displayNotes(searchText = "") {
 
         card.append(heading, arrow);
 
-        card.addEventListener("click", () => {
-            openNote(note.id);
-        });
+        card.addEventListener("click", () => openNote(note.id));
 
         card.addEventListener("keydown", event => {
             if (event.key === "Enter" || event.key === " ") {
@@ -131,7 +137,38 @@ function displayNotes(searchText = "") {
 }
 
 
-// OPEN FULL SCREEN EDITOR
+// WORD COUNT
+
+function updateWordCount() {
+
+    const text = contentInput.value.trim();
+
+    const words = text
+        ? text.split(/\s+/).length
+        : 0;
+
+    wordCount.textContent =
+        words + (words === 1 ? " word" : " words");
+}
+
+
+// DRAFT TRACKING
+
+function getDraft() {
+    return titleInput.value + "\n" + contentInput.value;
+}
+
+function markDraftChanged() {
+    updateWordCount();
+
+    saveStatus.textContent =
+        getDraft() === originalDraft
+            ? "All changes saved"
+            : "Unsaved changes";
+}
+
+
+// OPEN EDITOR
 
 function showEditor() {
     editorScreen.classList.add("active");
@@ -141,15 +178,16 @@ function showEditor() {
 }
 
 
-// CLOSE FULL SCREEN EDITOR
+// CLOSE EDITOR
 
 function hideEditor() {
+
     editorScreen.classList.remove("active");
     editorScreen.setAttribute("aria-hidden", "true");
 
     document.body.style.overflow = "";
+
     currentNoteId = null;
-    isNewNote = false;
 
     displayNotes(searchInput.value);
 }
@@ -160,18 +198,18 @@ function hideEditor() {
 newNoteBtn.addEventListener("click", () => {
 
     currentNoteId = null;
-    isNewNote = true;
 
     titleInput.value = "";
     contentInput.value = "";
 
-    document.getElementById("saveStatus").textContent =
-        "New note";
+    originalDraft = getDraft();
+
+    saveStatus.textContent = "New note";
 
     updateWordCount();
     showEditor();
 
-    setTimeout(() => titleInput.focus(), 100);
+    setTimeout(() => titleInput.focus(), 150);
 });
 
 
@@ -179,32 +217,34 @@ newNoteBtn.addEventListener("click", () => {
 
 function openNote(id) {
 
-    const note = notes.find(note => note.id === id);
+    const note = notes.find(
+        note => String(note.id) === String(id)
+    );
 
     if (!note) return;
 
-    currentNoteId = id;
-    isNewNote = false;
+    currentNoteId = note.id;
 
     titleInput.value = note.title || "";
     contentInput.value = note.content || "";
 
-    document.getElementById("saveStatus").textContent =
-        "Your saved note";
+    originalDraft = getDraft();
+
+    saveStatus.textContent = "Your saved note";
 
     updateWordCount();
     showEditor();
 }
 
 
-// SAVE OR UPDATE NOTE
+// SAVE NOTE
 
 saveBtn.addEventListener("click", () => {
 
     const title = titleInput.value.trim();
-    const content = contentInput.value.trim();
+    const content = contentInput.value;
 
-    if (!title && !content) {
+    if (!title && !content.trim()) {
         alert("Please write something before saving.");
         titleInput.focus();
         return;
@@ -215,7 +255,7 @@ saveBtn.addEventListener("click", () => {
     if (currentNoteId !== null) {
 
         const note = notes.find(
-            note => note.id === currentNoteId
+            note => String(note.id) === String(currentNoteId)
         );
 
         if (note) {
@@ -234,9 +274,9 @@ saveBtn.addEventListener("click", () => {
         notes.unshift(newNote);
     }
 
-    saveToStorage();
-
-    hideEditor();
+    if (saveToStorage()) {
+        hideEditor();
+    }
 });
 
 
@@ -255,12 +295,17 @@ deleteBtn.addEventListener("click", () => {
 
     if (!confirmed) return;
 
+    const previousNotes = [...notes];
+
     notes = notes.filter(
-        note => note.id !== currentNoteId
+        note => String(note.id) !== String(currentNoteId)
     );
 
-    saveToStorage();
-    hideEditor();
+    if (saveToStorage()) {
+        hideEditor();
+    } else {
+        notes = previousNotes;
+    }
 });
 
 
@@ -268,13 +313,10 @@ deleteBtn.addEventListener("click", () => {
 
 backBtn.addEventListener("click", () => {
 
-    const hasText =
-        titleInput.value.trim() ||
-        contentInput.value.trim();
+    if (getDraft() !== originalDraft) {
 
-    if (hasText) {
         const leave = confirm(
-            "Leave without saving your changes?"
+            "You have unsaved changes. Leave without saving?"
         );
 
         if (!leave) return;
@@ -284,21 +326,10 @@ backBtn.addEventListener("click", () => {
 });
 
 
-// WORD COUNT
+// TRACK CHANGES
 
-function updateWordCount() {
-
-    const text = contentInput.value.trim();
-
-    const words = text
-        ? text.split(/\s+/).length
-        : 0;
-
-    document.getElementById("wordCount").textContent =
-        words + (words === 1 ? " word" : " words");
-}
-
-contentInput.addEventListener("input", updateWordCount);
+titleInput.addEventListener("input", markDraftChanged);
+contentInput.addEventListener("input", markDraftChanged);
 
 
 // SEARCH
@@ -308,7 +339,7 @@ searchInput.addEventListener("input", () => {
 });
 
 
-// SORT NOTES
+// SORT
 
 sortNotes.addEventListener("change", () => {
     displayNotes(searchInput.value);
@@ -319,33 +350,47 @@ sortNotes.addEventListener("change", () => {
 
 function applyTheme(theme) {
 
-    document.body.classList.toggle(
-        "dark",
-        theme === "dark"
-    );
+    const isDark = theme === "dark";
 
-    themeBtn.textContent =
-        theme === "dark" ? "🌙" : "✨";
+    document.body.classList.toggle("dark", isDark);
+
+    // Moon in dark mode, shining stars in light mode
+    themeBtn.textContent = isDark ? "🌙" : "✨";
 
     themeBtn.setAttribute(
         "aria-label",
-        theme === "dark"
-            ? "Switch to light mode"
-            : "Switch to dark mode"
+        isDark ? "Switch to light mode" : "Switch to dark mode"
     );
 
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute(
+    if (themeMeta) {
+        themeMeta.setAttribute(
             "content",
-            theme === "dark" ? "#0c1220" : "#f4f6fb"
+            isDark ? "#0c1220" : "#f4f6fb"
         );
+    }
 
-    localStorage.setItem("titanTheme", theme);
+    try {
+        localStorage.setItem("titanTheme", theme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
 }
 
-const savedTheme = localStorage.getItem("titanTheme");
+
+// RESTORE SAVED THEME
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("titanTheme") || "light";
+} catch (error) {
+    savedTheme = "light";
+}
 
 applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+
+// SWITCH THEME
 
 themeBtn.addEventListener("click", () => {
 
@@ -357,18 +402,19 @@ themeBtn.addEventListener("click", () => {
 });
 
 
-// KEYBOARD SHORTCUT
+// ESCAPE KEY
 
 document.addEventListener("keydown", event => {
 
-    if (event.key === "Escape" &&
-        editorScreen.classList.contains("active")) {
-
+    if (
+        event.key === "Escape" &&
+        editorScreen.classList.contains("active")
+    ) {
         backBtn.click();
     }
 });
 
 
-// LOAD NOTES
+// START TITAN NOTE
 
 displayNotes();
