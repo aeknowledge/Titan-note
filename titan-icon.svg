@@ -2,8 +2,13 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      viewBox="0 0 100 100">
   <rect width="100" height="100"
-        rx="22" fill="#101827"/>
-  <text x="50" y="68"
-        font-size="58"
-        text-anchor="middle">🚀</text>
+        rx="24" fill="#101827"/>
+  <path d="M50 10 L59 39 L90 50
+           L59 61 L50 90 L41 61
+           L10 50 L41 39 Z"
+        fill="#F5D477"/>
+  <path d="M79 12 L83 23 L94 27
+           L83 31 L79 42 L75 31
+           L64 27 L75 23 Z"
+        fill="#FFFFFF"/>
 </svg>
