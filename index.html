@@ -98,7 +98,15 @@
 <section id="editorScreen" class="editor-screen"
          aria-hidden="true">
 
-    <div class="editor-topbar">
+    <div class="editor-actions">
+    <button id="shareBtn" class="share-btn">
+        ↗ Share
+    </button>
+
+    <button id="saveBtn" class="save-btn">
+        Save
+    </button>
+</div>
 
         <button id="backBtn" class="back-btn">
             ← <span>Back</span>
@@ -123,7 +131,35 @@
             placeholder="Untitled note..."
             maxlength="120">
 
-        <div class="writing-meta">
+        
+<div class="photo-toolbar">
+
+    <button type="button" id="uploadPhotoBtn">
+        ＋ Upload photos
+    </button>
+
+    <button type="button" id="takePhotoBtn">
+        📷 Take photo
+    </button>
+
+    <input
+        type="file"
+        id="uploadPhotoInput"
+        accept="image/*"
+        multiple
+        hidden>
+
+    <input
+        type="file"
+        id="takePhotoInput"
+        accept="image/*"
+        capture="environment"
+        hidden>
+
+</div>
+
+<div id="photoPreview" class="photo-preview"></div>
+
             <span id="saveStatus">Ready to write</span>
             <span id="wordCount">0 words</span>
         </div>
