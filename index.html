@@ -1,17 +1,146 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, user-scalable=no">
+
+    <title>Titan Note</title>
+
+    <meta name="theme-color" content="#f4f6fb">
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+    <meta name="apple-mobile-web-app-title"
+          content="Titan Note">
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div class="brand-name">
+                TITAN <span>NOTE</span>
+            </div>
+        </div>
+
+        <button id="themeBtn" class="theme-btn"
+                aria-label="Change appearance">
+            ✨
+        </button>
+
+    </header>
+
+    <main id="homeScreen">
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                YOUR PERSONAL SPACE
+            </div>
+
+            <h1>
+                Your thoughts.<br>
+                <span>Your universe.</span>
+            </h1>
+
+            <p>Every great idea deserves a place.</p>
+
+        </section>
+
+        <section class="toolbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search your notes..."
+                    autocomplete="off">
+            </div>
+
+            <button id="newNoteBtn" class="create-btn">
+                <span>＋</span> Create note
+            </button>
+
+        </section>
+
+        <section class="collection">
+
+            <div class="section-label">
+                YOUR COLLECTION
+            </div>
+
+            <div class="collection-heading">
+
+                <div class="count-area">
+                    <h2>My Notes</h2>
+                    <span id="noteCount"
+                          class="note-count">0</span>
+                </div>
+
+                <select id="sortNotes"
+                        class="sort-select"
+                        aria-label="Sort notes">
+
+                    <option value="newest">
+                        Newest first
+                    </option>
+
+                    <option value="oldest">
+                        Oldest first
+                    </option>
+
+                    <option value="az">
+                        A – Z
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="notesContainer"
+                 class="notes-container"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>✦</span>
+        <strong>TITAN NOTE</strong>
+        <span>Made for your ideas.</span>
+    </footer>
+
+</div>
+
+
 <!-- FULL SCREEN NOTE EDITOR -->
 
-<section id="editorScreen" class="editor-screen"
+<section id="editorScreen"
+         class="editor-screen"
          aria-hidden="true">
 
-    <!-- TOP TOOLBAR -->
     <div class="editor-topbar">
 
         <button id="backBtn" class="back-btn">
             ← <span>Back</span>
         </button>
 
-        <div class="editor-brand">TITAN NOTE</div>
+        <div class="editor-brand">
+            TITAN NOTE
+        </div>
 
         <div class="editor-actions">
 
@@ -27,7 +156,7 @@
 
     </div>
 
-    <!-- EDITOR CONTENT -->
+
     <div class="editor-content">
 
         <div class="editor-label">
@@ -41,14 +170,18 @@
             placeholder="Untitled note..."
             maxlength="120">
 
+
         <!-- PHOTO BUTTONS -->
+
         <div class="photo-toolbar">
 
-            <button type="button" id="uploadPhotoBtn">
+            <button type="button"
+                    id="uploadPhotoBtn">
                 ＋ Upload photos
             </button>
 
-            <button type="button" id="takePhotoBtn">
+            <button type="button"
+                    id="takePhotoBtn">
                 📷 Take photo
             </button>
 
@@ -68,19 +201,30 @@
 
         </div>
 
+
         <!-- PHOTO PREVIEW -->
-        <div id="photoPreview" class="photo-preview"></div>
+
+        <div id="photoPreview"
+             class="photo-preview"></div>
+
 
         <!-- WRITING INFORMATION -->
+
         <div class="writing-meta">
 
-            <span id="saveStatus">Ready to write</span>
+            <span id="saveStatus">
+                Ready to write
+            </span>
 
-            <span id="wordCount">0 words</span>
+            <span id="wordCount">
+                0 words
+            </span>
 
         </div>
 
+
         <!-- NOTE BODY -->
+
         <textarea
             id="noteContent"
             class="content-input"
@@ -89,10 +233,11 @@
 
     </div>
 
-    <!-- BOTTOM TOOLBAR -->
+
     <div class="editor-bottom">
 
-        <button id="deleteBtn" class="delete-btn">
+        <button id="deleteBtn"
+                class="delete-btn">
             Delete note
         </button>
 
@@ -102,7 +247,20 @@
 
 </section>
 
-<script src="script.js"></script>
+
+<script src="./script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register(
+            "./service-worker.js"
+        ).catch(error => {
+            console.error("Service worker error:", error);
+        });
+    });
+}
+</script>
 
 </body>
 </html>
