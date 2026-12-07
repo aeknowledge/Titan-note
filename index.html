@@ -5,20 +5,22 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, user-scalable=no">
 
     <title>Titan Note</title>
 
     <meta name="theme-color" content="#0c1220">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Titan Note">
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+    <meta name="apple-mobile-web-app-title"
+          content="Titan Note">
 
     <link rel="manifest" href="./manifest.json">
-    <link rel="icon" href="./titan-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./style.css">
 </head>
 
-<body class="dark">
+<body>
 
 <div class="app">
 
@@ -37,31 +39,33 @@
         <button id="themeBtn"
                 class="theme-btn"
                 type="button"
-                aria-label="Switch to light mode">
+                aria-label="Change appearance">
             🌙
         </button>
 
     </header>
 
 
-    <!-- CREATE NOTE BUTTON: ORIGINAL TOP POSITION -->
+    <!-- SEARCH BOX AT THE TOP -->
 
-    <div class="top-create-wrap">
+    <div class="top-search-wrap">
 
-        <button id="newNoteBtn"
-                class="create-btn"
-                type="button">
+        <div class="search-box">
+            <span>⌕</span>
 
-            <span>＋</span> Create note
-
-        </button>
+            <input
+                id="search"
+                type="search"
+                placeholder="Search your notes..."
+                autocomplete="off">
+        </div>
 
     </div>
 
 
     <main id="homeScreen">
 
-        <!-- HERO -->
+        <!-- HERO SECTION -->
 
         <section class="hero">
 
@@ -81,22 +85,17 @@
         </section>
 
 
-        <!-- SEARCH -->
+        <!-- CREATE NOTE BUTTON -->
 
         <section class="toolbar">
 
-            <div class="search-box">
+            <button id="newNoteBtn"
+                    class="create-btn"
+                    type="button">
 
-                <span aria-hidden="true">⌕</span>
+                <span>＋</span> Create note
 
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="Search your notes..."
-                    autocomplete="off"
-                    aria-label="Search your notes">
-
-            </div>
+            </button>
 
         </section>
 
@@ -124,9 +123,17 @@
                         class="sort-select"
                         aria-label="Sort notes">
 
-                    <option value="newest">Newest first</option>
-                    <option value="oldest">Oldest first</option>
-                    <option value="az">A – Z</option>
+                    <option value="newest">
+                        Newest first
+                    </option>
+
+                    <option value="oldest">
+                        Oldest first
+                    </option>
+
+                    <option value="az">
+                        A – Z
+                    </option>
 
                 </select>
 
@@ -145,9 +152,7 @@
     <footer class="footer">
 
         <span>✦</span>
-
         <strong>TITAN NOTE</strong>
-
         <span>Made for your ideas.</span>
 
     </footer>
@@ -203,19 +208,20 @@
             class="title-input"
             type="text"
             placeholder="Untitled note..."
-            maxlength="120"
-            autocomplete="off">
+            maxlength="120">
 
 
-        <!-- PHOTO ATTACHMENTS -->
+        <!-- PHOTO BUTTONS -->
 
         <div class="photo-toolbar">
 
-            <button type="button" id="uploadPhotoBtn">
+            <button type="button"
+                    id="uploadPhotoBtn">
                 ＋ Upload photos
             </button>
 
-            <button type="button" id="takePhotoBtn">
+            <button type="button"
+                    id="takePhotoBtn">
                 📷 Take photo
             </button>
 
@@ -246,14 +252,18 @@
 
         <div class="writing-meta">
 
-            <span id="saveStatus">Ready to write</span>
+            <span id="saveStatus">
+                Ready to write
+            </span>
 
-            <span id="wordCount">0 words</span>
+            <span id="wordCount">
+                0 words
+            </span>
 
         </div>
 
 
-        <!-- NOTE CONTENT -->
+        <!-- NOTE BODY -->
 
         <textarea
             id="noteContent"
@@ -264,7 +274,7 @@
     </div>
 
 
-    <!-- EDITOR FOOTER -->
+    <!-- EDITOR BOTTOM -->
 
     <div class="editor-bottom">
 
@@ -281,16 +291,31 @@
 </section>
 
 
+<!-- APPLICATION JAVASCRIPT -->
+
 <script src="./script.js"></script>
+
+
+<!-- OFFLINE SUPPORT -->
 
 <script>
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-            .catch(error => {
-                console.error("Titan Note offline registration:", error);
-            });
+
+        navigator.serviceWorker.register(
+            "./service-worker.js"
+        ).catch(error => {
+
+            console.error(
+                "Service worker error:",
+                error
+            );
+
+        });
+
     });
+
 }
 </script>
 
