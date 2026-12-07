@@ -1,734 +1,847 @@
 
-/* ==========================================
-   TITAN NOTE — COMPLETE STYLESHEET
-========================================== */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    --bg: #f4f6fb;
-    --surface: #ffffff;
-    --surface-soft: #edf1f8;
-    --text: #17233b;
-    --muted: #78849b;
-    --accent: #287fc2;
-    --accent-strong: #1764a5;
-    --border: #e1e5ed;
-    --shadow: 0 8px 25px rgba(25, 42, 70, .05);
-}
-
-body.dark {
-    --bg: #0c1220;
-    --surface: #172235;
-    --surface-soft: #202d42;
-    --text: #f2f5fc;
-    --muted: #9ba8bd;
-    --accent: #62b8f2;
-    --accent-strong: #3995d7;
-    --border: #29374d;
-    --shadow: 0 8px 25px rgba(0, 0, 0, .13);
-}
-
-
-/* ==========================================
-   GENERAL
-========================================== */
-
-html {
-    min-height: 100%;
-    overflow-x: hidden;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    transition: background .25s, color .25s;
-}
-
-button, input, textarea, select {
-    font-family: inherit;
-    font-size: 16px;
-}
-
-button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
-.app {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    padding: 24px 24px 15px;
-}
-
-
-/* ==========================================
-   HEADER
-========================================== */
-
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 47px;
-    height: 47px;
-    flex-shrink: 0;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    background: var(--surface-soft);
-    color: #d6a83d;
-    font-size: 25px;
-}
-
-.brand-name {
-    font-size: 18px;
-    font-weight: 750;
-    letter-spacing: 2px;
-}
-
-.brand-name span {
-    color: var(--accent);
-}
-
-.theme-btn {
-    width: 49px;
-    height: 49px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--surface);
-    font-size: 24px;
-    box-shadow: var(--shadow);
-}
-
-
-/* ==========================================
-   SEARCH — TOP POSITION
-========================================== */
-
-.top-search-wrap {
-    margin-bottom: 55px;
-}
-
-.search-box {
-    min-height: 57px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 17px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 17px;
-}
-
-.search-box span {
-    font-size: 25px;
-    color: var(--muted);
-}
-
-.search-box input {
-    width: 100%;
-    min-width: 0;
-    min-height: 52px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 16px;
-    appearance: none;
-}
-
-.search-box input::placeholder {
-    color: var(--muted);
-}
-
-
-/* ==========================================
-   HERO
-========================================== */
-
-.hero {
-    margin-bottom: 38px;
-}
-
-.eyebrow,
-.section-label,
-.editor-label {
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 3.5px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(33px, 7vw, 53px);
-    line-height: 1.16;
-    letter-spacing: -1.8px;
-    font-weight: 750;
-}
-
-.hero h1 span {
-    color: var(--accent);
-}
-
-.hero p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.6;
-    margin-top: 18px;
-}
-
+"use strict";
 
-/* ==========================================
-   CREATE NOTE BUTTON
-========================================== */
+// ==========================================
+// TITAN NOTE — COMPLETE APPLICATION
+// ==========================================
 
-.toolbar {
-    margin-bottom: 65px;
-}
-
-.create-btn {
-    width: 100%;
-    min-height: 57px;
-    border: none;
-    border-radius: 17px;
-    background: var(--accent);
-    color: white;
-    font-size: 17px;
-    font-weight: 650;
-    transition: background .2s, transform .2s;
-}
-
-.create-btn:active {
-    transform: scale(.985);
-    background: var(--accent-strong);
-}
-
-.create-btn span {
-    font-size: 23px;
-    vertical-align: -2px;
-    margin-right: 4px;
-}
-
-
-/* ==========================================
-   COLLECTION
-========================================== */
-
-.section-label {
-    margin-bottom: 15px;
-}
-
-.collection-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.count-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.count-area h2 {
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: -.6px;
-}
-
-.note-count {
-    min-width: 35px;
-    height: 35px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--surface-soft);
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.sort-select {
-    max-width: 150px;
-    min-height: 42px;
-    padding: 9px 11px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    color: var(--text);
-    background: var(--surface);
-    outline: none;
-    font-size: 13px;
-}
-
-.notes-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-
-/* ==========================================
-   NOTE CARDS
-========================================== */
-
-.note-card {
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    transition: transform .2s, border-color .2s;
-}
-
-.note-card:active {
-    transform: scale(.985);
-}
+// ELEMENTS
 
-.note-card h3 {
-    font-size: 17px;
-    font-weight: 650;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-}
+const notesContainer = document.getElementById("notesContainer");
+const editorScreen = document.getElementById("editorScreen");
 
-.note-arrow {
-    color: var(--accent);
-    font-size: 23px;
-    flex-shrink: 0;
-}
+const titleInput = document.getElementById("noteTitle");
+const contentInput = document.getElementById("noteContent");
 
-.empty-state {
-    grid-column: 1 / -1;
-    padding: 48px 20px;
-    text-align: center;
-    border: 1px dashed var(--border);
-    border-radius: 20px;
-    background: var(--surface-soft);
-}
+const newNoteBtn = document.getElementById("newNoteBtn");
+const saveBtn = document.getElementById("saveBtn");
+const deleteBtn = document.getElementById("deleteBtn");
+const backBtn = document.getElementById("backBtn");
 
-.empty-star {
-    color: #d6b04d;
-    font-size: 35px;
-    margin-bottom: 15px;
-}
+const searchInput = document.getElementById("search");
+const noteCount = document.getElementById("noteCount");
+const themeBtn = document.getElementById("themeBtn");
+const sortNotes = document.getElementById("sortNotes");
 
-.empty-state h3 {
-    font-size: 19px;
-    font-weight: 650;
-    margin-bottom: 10px;
-}
+const shareBtn = document.getElementById("shareBtn");
 
-.empty-state p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-}
+const uploadPhotoBtn = document.getElementById("uploadPhotoBtn");
+const takePhotoBtn = document.getElementById("takePhotoBtn");
 
+const uploadPhotoInput = document.getElementById("uploadPhotoInput");
+const takePhotoInput = document.getElementById("takePhotoInput");
 
-/* ==========================================
-   FOOTER
-========================================== */
-
-.footer {
-    border-top: 1px solid var(--border);
-    margin-top: 65px;
-    padding: 25px 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 11px;
-    color: var(--muted);
-    flex-wrap: wrap;
-    font-size: 13px;
-}
+const photoPreview = document.getElementById("photoPreview");
 
-.footer span:first-child {
-    color: #d6a83d;
-}
+const saveStatus = document.getElementById("saveStatus");
+const wordCount = document.getElementById("wordCount");
 
-.footer strong {
-    letter-spacing: 2.5px;
-    font-size: 11px;
-}
+const themeMeta = document.querySelector(
+    'meta[name="theme-color"]'
+);
 
 
-/* ==========================================
-   FULL SCREEN EDITOR
-========================================== */
-
-.editor-screen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: var(--bg);
-    color: var(--text);
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    padding:
-        max(16px, env(safe-area-inset-top))
-        22px
-        max(16px, env(safe-area-inset-bottom));
-}
+// ==========================================
+// APP DATA
+// ==========================================
 
-.editor-screen.active {
-    display: flex;
-}
+let notes = [];
+let currentNoteId = null;
+let currentPhotos = [];
+let originalDraft = "";
+let previousBodyOverflow = "";
 
-.editor-topbar {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 57px;
-    border-bottom: 1px solid var(--border);
-}
 
-.back-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 15px;
-}
+// ==========================================
+// LOAD SAVED NOTES
+// ==========================================
 
-.editor-brand {
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 2px;
-}
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("titanNotes") || "[]"
+    );
 
-.editor-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
+    notes = Array.isArray(saved)
+        ? saved.filter(note => note && typeof note === "object")
+        : [];
 
-.save-btn {
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 11px 21px;
-    font-size: 15px;
-    font-weight: 650;
+} catch (error) {
+    console.error("Unable to load saved notes:", error);
+    notes = [];
 }
 
-.share-btn {
-    padding: 13px 17px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 650;
-}
 
-.editor-content {
-    width: 100%;
-    max-width: 750px;
-    margin: 45px auto 25px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
+// ==========================================
+// SAVE NOTES
+// ==========================================
 
-.editor-label {
-    margin-bottom: 22px;
-    font-size: 11px;
-}
+function saveToStorage() {
 
-.title-input {
-    width: 100%;
-    min-height: 55px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: -.8px;
-    padding: 8px 0 16px;
-}
+    try {
+        localStorage.setItem(
+            "titanNotes",
+            JSON.stringify(notes)
+        );
 
-.title-input::placeholder,
-.content-input::placeholder {
-    color: var(--muted);
-    opacity: .65;
-}
+        return true;
 
-.writing-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-    padding: 13px 0;
-    color: var(--muted);
-    font-size: 12px;
-}
+    } catch (error) {
+        alert(
+            "Unable to save your note. Your browser storage may be full."
+        );
 
-.content-input {
-    width: 100%;
-    min-height: 300px;
-    flex: 1;
-    resize: none;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 17px;
-    line-height: 1.8;
-    padding: 22px 0;
+        console.error("Storage error:", error);
+        return false;
+    }
 }
 
-.editor-bottom {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 12px;
-}
 
-.delete-btn {
-    background: transparent;
-    color: #dc5555;
-    border: 1px solid #dc5555;
-    border-radius: 11px;
-    padding: 10px 15px;
-    font-size: 14px;
-}
+// ==========================================
+// DISPLAY NOTES
+// ==========================================
 
+function displayNotes(searchText = "") {
 
-/* ==========================================
-   PHOTO BUTTONS
-========================================== */
+    if (!notesContainer) return;
 
-.photo-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 18px 0;
-}
+    notesContainer.innerHTML = "";
 
-.photo-toolbar button {
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 13px 16px;
-    background: var(--surface-soft);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 650;
-}
+    const query = searchText.toLowerCase().trim();
 
+    let filtered = notes.filter(note => {
 
-/* ==========================================
-   PHOTO PREVIEW
-========================================== */
+        const title = (note.title || "").toLowerCase();
+        const content = (note.content || "").toLowerCase();
 
-.photo-preview {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 15px;
-}
+        return title.includes(query) ||
+               content.includes(query);
+    });
 
-.photo-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 15px;
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-}
+    const sort = sortNotes.value;
 
-.photo-item img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
+    if (sort === "newest") {
 
-.remove-photo {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 50%;
-    background: #dc4545;
-    color: white;
-    font-size: 19px;
-}
+        filtered.sort((a, b) =>
+            Number(b.id) - Number(a.id)
+        );
 
+    } else if (sort === "oldest") {
 
-/* ==========================================
-   SMALL PHONES
-========================================== */
+        filtered.sort((a, b) =>
+            Number(a.id) - Number(b.id)
+        );
 
-@media (max-width: 600px) {
+    } else if (sort === "az") {
 
-    .app {
-        padding: 22px 20px 12px;
+        filtered.sort((a, b) =>
+            (a.title || "").localeCompare(b.title || "")
+        );
     }
 
-    .topbar {
-        margin-bottom: 20px;
+    noteCount.textContent = notes.length;
+
+
+    // EMPTY COLLECTION
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+
+        const star = document.createElement("div");
+        star.className = "empty-star";
+        star.textContent = "✦";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = query
+            ? "No matching notes"
+            : "Your space is waiting.";
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = query
+            ? "Try another search."
+            : "Create your first note and let your ideas take shape.";
+
+        empty.append(star, heading, paragraph);
+
+        notesContainer.appendChild(empty);
+
+        return;
     }
 
-    .top-search-wrap {
-        margin-bottom: 55px;
-    }
 
-    .hero {
-        margin-bottom: 32px;
-    }
+    // NOTE CARDS
 
-    .hero h1 {
-        letter-spacing: -1.4px;
-    }
+    filtered.forEach(note => {
 
-    .hero p {
-        font-size: 15px;
-        margin-top: 15px;
-    }
+        const card = document.createElement("div");
 
-    .toolbar {
-        margin-bottom: 55px;
-    }
+        card.className = "note-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
 
-    .notes-container {
-        grid-template-columns: 1fr;
-    }
+        const heading = document.createElement("h3");
 
-    .collection-heading {
-        gap: 8px;
-    }
+        heading.textContent =
+            note.title || "Untitled note";
 
-    .count-area h2 {
-        font-size: 22px;
-    }
+        const arrow = document.createElement("span");
 
-    .sort-select {
-        max-width: 135px;
-    }
+        arrow.className = "note-arrow";
+        arrow.textContent = "›";
 
-    .editor-screen {
-        padding-left: 19px;
-        padding-right: 19px;
-    }
+        card.append(heading, arrow);
 
-    .editor-content {
-        margin-top: 35px;
-    }
+        card.addEventListener("click", () => {
+            openNote(note.id);
+        });
 
-    .title-input {
-        font-size: 26px;
-    }
+        card.addEventListener("keydown", event => {
 
-    .content-input {
-        font-size: 16px;
-    }
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+                event.preventDefault();
+                openNote(note.id);
+            }
+        });
 
-    .editor-actions {
-        gap: 7px;
-    }
-
-    .share-btn,
-    .save-btn {
-        padding: 11px 13px;
-        font-size: 14px;
-    }
-
-    .photo-toolbar button {
-        flex: 1;
-    }
-
+        notesContainer.appendChild(card);
+    });
 }
 
 
-/* ==========================================
-   EXTRA SMALL PHONES
-========================================== */
+// ==========================================
+// WORD COUNT
+// ==========================================
 
-@media (max-width: 360px) {
+function updateWordCount() {
 
-    .brand-name {
-        font-size: 16px;
-        letter-spacing: 1.5px;
-    }
+    const text = contentInput.value.trim();
 
-    .brand-icon {
-        width: 42px;
-        height: 42px;
-    }
+    const words = text
+        ? text.split(/\s+/).length
+        : 0;
 
-    .theme-btn {
-        width: 44px;
-        height: 44px;
-    }
-
-    .sort-select {
-        max-width: 120px;
-        font-size: 12px;
-    }
-
+    wordCount.textContent =
+        words + (words === 1 ? " word" : " words");
 }
 
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+// ==========================================
+// DRAFT TRACKING
+// ==========================================
 
-@media (prefers-reduced-motion: reduce) {
+function getDraft() {
 
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
+    return JSON.stringify({
+        title: titleInput.value,
+        content: contentInput.value,
+        photos: currentPhotos
+    });
+}
+
+function markDraftChanged() {
+
+    updateWordCount();
+
+    saveStatus.textContent =
+        getDraft() === originalDraft
+            ? "All changes saved"
+            : "Unsaved changes";
+}
+
+
+// ==========================================
+// PHOTO PREVIEW
+// ==========================================
+
+function renderPhotos() {
+
+    photoPreview.innerHTML = "";
+
+    currentPhotos.forEach((photo, index) => {
+
+        const item = document.createElement("div");
+        item.className = "photo-item";
+
+        const img = document.createElement("img");
+
+        img.src = photo;
+        img.alt = "Attached note photo";
+
+        const removeBtn = document.createElement("button");
+
+        removeBtn.type = "button";
+        removeBtn.className = "remove-photo";
+        removeBtn.textContent = "×";
+
+        removeBtn.setAttribute(
+            "aria-label",
+            "Remove photo"
+        );
+
+        removeBtn.addEventListener("click", () => {
+
+            currentPhotos.splice(index, 1);
+
+            renderPhotos();
+            markDraftChanged();
+        });
+
+        item.append(img, removeBtn);
+
+        photoPreview.appendChild(item);
+    });
+}
+
+
+// ==========================================
+// COMPRESS PHOTOS
+// ==========================================
+
+function compressPhoto(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+
+            const image = new Image();
+
+            image.onload = () => {
+
+                const maxSize = 1400;
+
+                let width = image.width;
+                let height = image.height;
+
+                if (width > maxSize || height > maxSize) {
+
+                    const scale = Math.min(
+                        maxSize / width,
+                        maxSize / height
+                    );
+
+                    width = Math.round(width * scale);
+                    height = Math.round(height * scale);
+                }
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    width,
+                    height
+                );
+
+                resolve(
+                    canvas.toDataURL("image/jpeg", 0.72)
+                );
+            };
+
+            image.onerror = reject;
+            image.src = reader.result;
+        };
+
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+// ==========================================
+// ADD PHOTOS
+// ==========================================
+
+async function addPhotos(files) {
+
+    for (const file of Array.from(files)) {
+
+        if (!file.type.startsWith("image/")) {
+            continue;
+        }
+
+        if (currentPhotos.length >= 4) {
+
+            alert("You can attach up to 4 photos per note.");
+
+            break;
+        }
+
+        try {
+
+            const compressed = await compressPhoto(file);
+
+            currentPhotos.push(compressed);
+
+            renderPhotos();
+            markDraftChanged();
+
+        } catch (error) {
+
+            alert(
+                "This photo could not be opened. Try a JPEG or PNG image."
+            );
+
+            console.error(error);
+        }
+    }
+}
+
+
+// ==========================================
+// UPLOAD PHOTOS
+// ==========================================
+
+uploadPhotoBtn.addEventListener("click", () => {
+    uploadPhotoInput.click();
+});
+
+uploadPhotoInput.addEventListener("change", async () => {
+
+    await addPhotos(uploadPhotoInput.files);
+
+    uploadPhotoInput.value = "";
+});
+
+
+// ==========================================
+// TAKE PHOTO
+// ==========================================
+
+takePhotoBtn.addEventListener("click", () => {
+    takePhotoInput.click();
+});
+
+takePhotoInput.addEventListener("change", async () => {
+
+    await addPhotos(takePhotoInput.files);
+
+    takePhotoInput.value = "";
+});
+
+
+// ==========================================
+// SHARE NOTE
+// ==========================================
+
+shareBtn.addEventListener("click", async () => {
+
+    const title =
+        titleInput.value.trim() || "Untitled note";
+
+    const content = contentInput.value.trim();
+
+    if (!titleInput.value.trim() && !content) {
+
+        alert("Write something before sharing.");
+
+        return;
     }
 
+    const text = title + "\n\n" + content;
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: title,
+                text: text
+            });
+
+        } else if (navigator.clipboard) {
+
+            await navigator.clipboard.writeText(text);
+
+            alert("Your note has been copied. You can now share it.");
+
+        } else {
+
+            alert("Sharing is not supported in this browser.");
+        }
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+
+            alert("Unable to share this note right now.");
+
+            console.error(error);
+        }
+    }
+});
+
+
+// ==========================================
+// SHOW EDITOR
+// ==========================================
+
+function showEditor() {
+
+    editorScreen.classList.add("active");
+
+    editorScreen.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    previousBodyOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    window.scrollTo(0, 0);
 }
+
+
+// ==========================================
+// CLOSE EDITOR
+// ==========================================
+
+function hideEditor() {
+
+    editorScreen.classList.remove("active");
+
+    editorScreen.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.style.overflow = previousBodyOverflow;
+
+    currentNoteId = null;
+
+    displayNotes(searchInput.value);
+}
+
+
+// ==========================================
+// CREATE NEW NOTE
+// ==========================================
+
+newNoteBtn.addEventListener("click", () => {
+
+    currentNoteId = null;
+
+    titleInput.value = "";
+    contentInput.value = "";
+
+    currentPhotos = [];
+
+    renderPhotos();
+
+    originalDraft = getDraft();
+
+    saveStatus.textContent = "New note";
+
+    updateWordCount();
+
+    showEditor();
+
+    setTimeout(() => {
+        titleInput.focus();
+    }, 150);
+});
+
+
+// ==========================================
+// OPEN EXISTING NOTE
+// ==========================================
+
+function openNote(id) {
+
+    const note = notes.find(
+        note => String(note.id) === String(id)
+    );
+
+    if (!note) return;
+
+    currentNoteId = note.id;
+
+    titleInput.value = note.title || "";
+    contentInput.value = note.content || "";
+
+    currentPhotos = Array.isArray(note.photos)
+        ? [...note.photos]
+        : [];
+
+    renderPhotos();
+
+    originalDraft = getDraft();
+
+    saveStatus.textContent = "Your saved note";
+
+    updateWordCount();
+
+    showEditor();
+}
+
+
+// ==========================================
+// SAVE NOTE
+// ==========================================
+
+saveBtn.addEventListener("click", () => {
+
+    const title = titleInput.value.trim();
+    const content = contentInput.value;
+
+    if (
+        !title &&
+        !content.trim() &&
+        currentPhotos.length === 0
+    ) {
+
+        alert(
+            "Please write something or attach a photo before saving."
+        );
+
+        titleInput.focus();
+
+        return;
+    }
+
+    const finalTitle = title || "Untitled note";
+
+    const previousNotes = JSON.stringify(notes);
+
+    if (currentNoteId !== null) {
+
+        const note = notes.find(
+            note => String(note.id) === String(currentNoteId)
+        );
+
+        if (note) {
+
+            note.title = finalTitle;
+            note.content = content;
+            note.photos = [...currentPhotos];
+        }
+
+    } else {
+
+        const newNote = {
+
+            id: Date.now(),
+
+            title: finalTitle,
+
+            content: content,
+
+            photos: [...currentPhotos]
+        };
+
+        notes.unshift(newNote);
+
+        currentNoteId = newNote.id;
+    }
+
+    if (saveToStorage()) {
+
+        originalDraft = getDraft();
+
+        saveStatus.textContent = "All changes saved";
+
+        hideEditor();
+
+    } else {
+
+        notes = JSON.parse(previousNotes);
+
+        displayNotes(searchInput.value);
+    }
+});
+
+
+// ==========================================
+// DELETE NOTE
+// ==========================================
+
+deleteBtn.addEventListener("click", () => {
+
+    if (currentNoteId === null) {
+
+        hideEditor();
+
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this note?"
+    );
+
+    if (!confirmed) return;
+
+    const previousNotes = [...notes];
+
+    notes = notes.filter(
+        note => String(note.id) !== String(currentNoteId)
+    );
+
+    if (saveToStorage()) {
+
+        hideEditor();
+
+    } else {
+
+        notes = previousNotes;
+    }
+});
+
+
+// ==========================================
+// BACK BUTTON
+// ==========================================
+
+backBtn.addEventListener("click", () => {
+
+    if (getDraft() !== originalDraft) {
+
+        const leave = confirm(
+            "You have unsaved changes. Leave without saving?"
+        );
+
+        if (!leave) return;
+    }
+
+    hideEditor();
+});
+
+
+// ==========================================
+// TRACK WRITING CHANGES
+// ==========================================
+
+titleInput.addEventListener("input", markDraftChanged);
+
+contentInput.addEventListener("input", markDraftChanged);
+
+
+// ==========================================
+// SEARCH
+// ==========================================
+
+searchInput.addEventListener("input", () => {
+
+    displayNotes(searchInput.value);
+});
+
+
+// ==========================================
+// SORT
+// ==========================================
+
+sortNotes.addEventListener("change", () => {
+
+    displayNotes(searchInput.value);
+});
+
+
+// ==========================================
+// APPLY THEME
+// ==========================================
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark", isDark);
+
+    themeBtn.textContent = isDark ? "🌙" : "✨";
+
+    themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    if (themeMeta) {
+
+        themeMeta.setAttribute(
+            "content",
+            isDark ? "#0c1220" : "#f4f6fb"
+        );
+    }
+
+    try {
+
+        localStorage.setItem("titanTheme", theme);
+
+    } catch (error) {
+
+        console.warn("Theme preference could not be saved.");
+    }
+}
+
+
+// ==========================================
+// RESTORE THEME
+// ==========================================
+
+// Dark mode is the original appearance.
+// A previously saved preference takes priority.
+
+let savedTheme = "dark";
+
+try {
+
+    savedTheme = localStorage.getItem("titanTheme") || "dark";
+
+} catch (error) {
+
+    savedTheme = "dark";
+}
+
+applyTheme(savedTheme === "light" ? "light" : "dark");
+
+
+// ==========================================
+// SWITCH THEME
+// ==========================================
+
+themeBtn.addEventListener("click", () => {
+
+    const newTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    applyTheme(newTheme);
+});
+
+
+// ==========================================
+// ESCAPE KEY
+// ==========================================
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        editorScreen.classList.contains("active")
+    ) {
+        backBtn.click();
+    }
+});
+
+
+// ==========================================
+// START TITAN NOTE
+// ==========================================
+
+displayNotes();
+
+updateWordCount();
+
+console.log("Titan Note is ready.");
